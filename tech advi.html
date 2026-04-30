@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستشارك التقني 2026 | النمط الفاتح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #eef2ff;
+            --secondary: #db2777;
+            --accent: #0891b2;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --success: #059669;
+            --border: #e2e8f0;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            color: var(--text-main);
+            background-image: radial-gradient(#cbd5e1 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+
+        .header { text-align: center; margin-bottom: 2rem; }
+        .logo { font-size: 2.5rem; font-weight: 900; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 1rem; }
+        
+        .step-intro {
+            background: var(--primary-light);
+            border-right: 5px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+        .step-intro h3 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .step-intro p { color: var(--text-main); line-height: 1.6; font-size: 1rem; }
+
+        .progress-container { display: flex; justify-content: space-between; margin-bottom: 3rem; position: relative; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .progress-step { flex: 1; text-align: center; position: relative; }
+        .progress-dot { width: 35px; height: 35px; background: white; border: 2px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; font-weight: bold; transition: 0.3s; color: var(--text-sub); }
+        .progress-step.active .progress-dot { background: var(--primary); color: white; border-color: var(--primary); }
+        .progress-step.completed .progress-dot { background: var(--success); color: white; border-color: var(--success); }
+        .progress-label { font-size: 0.8rem; font-weight: 600; color: var(--text-sub); }
+
+        .step { display: none; }
+        .step.active { display: block; animation: slideUp 0.5s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .btn-option { 
+            background: white; border: 2px solid var(--border); border-radius: 15px; padding: 1.5rem; cursor: pointer; transition: 0.3s;
+            text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: inherit;
+        }
+        .btn-option:hover { border-color: var(--primary); background: var(--primary-light); transform: translateY(-3px); }
+        .btn-option i { font-size: 2.5rem; color: var(--primary); }
+        .btn-option span { font-weight: 700; font-size: 1.1rem; }
+
+        .result-item { 
+            background: white; border: 1px solid var(--border); border-radius: 15px; padding: 1.5rem; margin-bottom: 1rem;
+            display: flex; justify-content: space-between; align-items: center; transition: 0.3s;
+        }
+        .price { background: #dcfce7; color: #166534; padding: 5px 12px; border-radius: 8px; font-weight: 800; white-space: nowrap; }
+
+        .btn-main { background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 10px; cursor: pointer; font-weight: bold; font-family: inherit; }
+        .btn-back { background: none; border: 1px solid var(--border); color: var(--text-sub); padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-top: 20px; font-family: inherit; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <div class="logo"><i class="fas fa-robot"></i> مستشارك التقني الذكي</div>
+    </header>
+
+    <div class="progress-container">
+        <div class="progress-step active" id="p1"><div class="progress-dot">1</div><div class="progress-label">الهيكل</div></div>
+        <div class="progress-step" id="p2"><div class="progress-dot">2</div><div class="progress-label">الفئة</div></div>
+        <div class="progress-step" id="p3"><div class="progress-dot">3</div><div class="progress-label">التخصص</div></div>
+        <div class="progress-step" id="p4"><div class="progress-dot">4</div><div class="progress-label">النتائج</div></div>
+    </div>
+
+    <!-- الخطوة 1 -->
+    <div id="step1" class="step active">
+        <div class="step-intro">
+            <h3><i class="fas fa-info-circle"></i> مقدمة اختيار الهيكل</h3>
+            <p>أهلاً بك! الخطوة الأولى هي تحديد بيئة عملك. هل تفضل <b>الجهاز المكتبي</b> للثبات وقوة الأداء القصوى، أم <b>اللابتوب</b> لتتمكن من العمل والدراسة في أي مكان؟</p>
+        </div>
+        <div class="card">
+            <h2 style="text-align:center">ما هو نوع الجهاز الذي تفضله؟</h2>
+            <div class="options-grid">
+                <button class="btn-option" onclick="nextStep(2, {type: 'desktop', typeName: 'جهاز مكتبي'})">
+                    <i class="fas fa-desktop"></i>
+                    <span>جهاز مكتبي</span>
+                </button>
+                <button class="btn-option" onclick="nextStep(2, {type: 'laptop', typeName: 'لابتوب محمول'})">
+                    <i class="fas fa-laptop"></i>
+                    <span>لابتوب محمول</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الخطوة 2 -->
+    <div id="step2" class="step">
+        <div class="step-intro">
+            <h3><i class="fas fa-users"></i> من أنت؟</h3>
+            <p>لقد اخترت الـ <span id="display-type" style="font-weight:bold; color:var(--primary)"></span>. الآن، نحتاج لتحديد فئتك لنتمكن من حصر الخيارات التي تناسب ميزانيتك وطبيعة مهامك اليومية.</p>
+        </div>
+        <div class="card">
+            <h2 style="text-align:center">اختر الفئة التي تنتمي إليها:</h2>
+            <div class="options-grid">
+                <button class="btn-option" onclick="nextStep(3, {cat: 'school', catName: 'طالب'})"><i class="fas fa-graduation-cap"></i><span>طالب</span></button>
+                <button class="btn-option" onclick="nextStep(3, {cat: 'office', catName: 'جامعي وموظف'})"><i class="fas fa-briefcase"></i><span>جامعي وموظف</span></button>
+                <button class="btn-option" onclick="nextStep(3, {cat: 'gamer', catName: 'لاعب (Gamer)'})"><i class="fas fa-gamepad"></i><span>لاعب (Gamer)</span></button>
+                <button class="btn-option" onclick="nextStep(3, {cat: 'design', catName: 'مصمم ومبدع'})"><i class="fas fa-palette"></i><span>مصمم ومبدع</span></button>
+            </div>
+            <button class="btn-back" onclick="prevStep(1)">رجوع</button>
+        </div>
+    </div>
+
+    <!-- الخطوة 3 -->
+    <div id="step3" class="step">
+        <div class="step-intro">
+            <h3><i class="fas fa-bullseye"></i> التخصص الدقيق</h3>
+            <p>بصفتك <span id="display-cat" style="font-weight:bold; color:var(--primary)"></span>، ما هو النشاط الأكثر أهمية بالنسبة لك؟ اختيارك هنا سيحدد المواصفات التقنية الدقيقة للجهاز المرشح.</p>
+        </div>
+        <div class="card">
+            <h2 style="text-align:center">ما هو تخصصك أو استخدامك الرئيسي؟</h2>
+            <div id="usage-options" class="options-grid"></div>
+            <button class="btn-back" onclick="prevStep(2)">رجوع</button>
+        </div>
+    </div>
+
+    <!-- الخطوة 4 -->
+    <div id="step4" class="step">
+        <div class="step-intro">
+            <h3><i class="fas fa-star"></i> توصياتنا لك</h3>
+            <p>بناءً على تحليلاتنا لعام 2026، إليك أفضل الخيارات التي تجمع بين الأداء والسعر المناسب لتخصصك.</p>
+        </div>
+        <div class="card">
+            <h2 style="margin-bottom:20px">الأجهزة المرشحة:</h2>
+            <div id="results-list"></div>
+            <button class="btn-main" style="width:100%; margin-top:20px" onclick="location.reload()">بدء بحث جديد</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let userData = {};
+
+    const subCats = {
+        school: [
+            {id: 'research', name: 'البحوث والتقارير', icon: 'fa-book-open'},
+            {id: 'media', name: 'الدروس والتصفح', icon: 'fa-video'},
+            {id: 'coding', name: 'البرمجة الأساسية', icon: 'fa-code'}
+        ],
+        office: [
+            {id: 'general', name: 'أعمال إدارية', icon: 'fa-file-word'},
+            {id: 'dev', name: 'برمجة وتطوير', icon: 'fa-laptop-code'},
+            {id: 'meetings', name: 'اجتماعات وعمل عن بعد', icon: 'fa-users'}
+        ],
+        gamer: [
+            {id: 'esports', name: 'ألعاب تنافسية', icon: 'fa-trophy'},
+            {id: 'aaa', name: 'ألعاب قصة ثقيلة', icon: 'fa-dragon'},
+            {id: 'streaming', name: 'بث مباشر', icon: 'fa-broadcast-tower'}
+        ],
+        design: [
+            {id: 'graphics', name: 'تصميم جرافيك (2D)', icon: 'fa-pen-nib'},
+            {id: 'video', name: 'مونتاج فيديو (4K)', icon: 'fa-film'},
+            {id: 'cad', name: 'هندسة وتصميم (3D)', icon: 'fa-cube'}
+        ]
+    };
+
+    const db = {
+        // Desktops
+        desktop_school_research: [
+            {name: "Mac Mini (M2)", price: "2,499 ر.س", desc: "أداء ممتاز بحجم صغير"},
+            {name: "Dell Inspiron Compact", price: "1,850 ر.س", desc: "سهل الاستخدام ويدوم لسنوات"},
+            {name: "Lenovo IdeaCentre 3", price: "1,600 ر.س", desc: "أداء مستقر وسعر اقتصادي"},
+            {name: "HP Slim Desktop", price: "1,750 ر.س", desc: "تصميم نحيف للغرف الصغيرة"}
+        ],
+        desktop_school_media: [
+            {name: "iMac 24-inch", price: "5,499 ر.س", desc: "شاشة وصوت مثاليان"},
+            {name: "HP 27 All-in-One", price: "3,200 ر.س", desc: "شاشة واسعة مريحة للعين"},
+            {name: "Lenovo Yoga AIO 7", price: "6,100 ر.س", desc: "شاشة قابلة للتدوير"},
+            {name: "Dell Inspiron 24 AIO", price: "2,800 ر.س", desc: "متكامل بكاميرا جيدة"}
+        ],
+        desktop_school_coding: [
+            {name: "Mac Mini (M4)", price: "3,199 ر.س", desc: "الأفضل لبيئات البرمجة"},
+            {name: "Dell XPS Desktop", price: "4,500 ر.س", desc: "قابل للترقية للأداء العالي"},
+            {name: "HP Envy TE01", price: "3,800 ر.س", desc: "ممتاز لقواعد البيانات"},
+            {name: "Lenovo Legion Tower 5", price: "4,200 ر.س", desc: "قوي للمحاكيات"}
+        ],
+        desktop_office_general: [
+            {name: "Dell OptiPlex 3000", price: "2,900 ر.س", desc: "جهاز موثوق للعمل الشاق"},
+            {name: "HP ProDesk 400", price: "2,750 ر.س", desc: "حماية متقدمة للملفات"},
+            {name: "Lenovo ThinkCentre Neo", price: "2,400 ر.س", desc: "جهاز صامت لبيئة هادئة"},
+            {name: "Acer Veriton", price: "2,200 ر.س", desc: "خيار اقتصادي للمكاتب"}
+        ],
+        desktop_office_dev: [
+            {name: "Mac Studio (M2 Max)", price: "8,499 ر.س", desc: "للمبرمجين ومشاريع الـ iOS"},
+            {name: "Dell Precision 3260", price: "5,800 ر.س", desc: "أداء سيرفر بحجم صغير"},
+            {name: "HP Z2 Mini G9", price: "6,200 ر.س", desc: "تجميع أكواد سريع جداً"},
+            {name: "Lenovo ThinkStation P3", price: "5,500 ر.س", desc: "للعمل المستمر تحت الضغط"}
+        ],
+        desktop_office_meetings: [
+            {name: "HP Presence AIO", price: "4,900 ر.س", desc: "كاميرا وتقنيات صوت احترافية"},
+            {name: "Dell OptiPlex 7410 AIO", price: "4,400 ر.س", desc: "مايكروفون عازل للضوضاء"},
+            {name: "Lenovo ThinkCentre M90a", price: "4,100 ر.س", desc: "غطاء خصوصية مدمج"},
+            {name: "Asus Zen AiO", price: "3,950 ر.س", desc: "تصميم أنيق واحترافي"}
+        ],
+        desktop_gamer_esports: [
+            {name: "HP Victus 15L", price: "3,800 ر.س", desc: "كرت 4060 لألعاب الشوتر"},
+            {name: "Lenovo LOQ Tower", price: "3,600 ر.س", desc: "تبريد ممتاز في الضغط"},
+            {name: "MSI MAG Infinite S3", price: "3,400 ر.س", desc: "أفضل قيمة مقابل سعر"},
+            {name: "Acer Nitro 50", price: "3,200 ر.س", desc: "لا يأخذ مساحة كبيرة"}
+        ],
+        desktop_gamer_aaa: [
+            {name: "Alienware Aurora R16", price: "9,500 ر.س", desc: "تبريد سائل لألعاب 4K"},
+            {name: "OMEN by HP 45L", price: "11,200 ر.س", desc: "تقنية Cryo Chamber للتبريد"},
+            {name: "ROG Strix G36", price: "10,800 ر.س", desc: "مواصفات قصوى وسلاسة تامة"},
+            {name: "Corsair Vengeance i7400", price: "9,900 ر.س", desc: "سهولة الترقية مستقبلاً"}
+        ],
+        desktop_gamer_streaming: [
+            {name: "MSI Aegis RS", price: "8,200 ر.س", desc: "لعب وبث دون تقطيع"},
+            {name: "NZXT Player: Three", price: "7,800 ر.س", desc: "زجاج بانورامي وإضاءة ممتازة"},
+            {name: "CyberPowerPC Supreme", desc: "للتعامل مع برامج البث واللعب", price: "7,400 ر.س"},
+            {name: "ABS Stratos Aqua", price: "6,900 ر.س", desc: "تبريد مائي صامت"}
+        ],
+        desktop_design_graphics: [
+            {name: "Mac Studio (M4 Ultra)", price: "16,499 ر.س", desc: "الأسرع لتطبيقات Adobe"},
+            {name: "Surface Studio 2+", price: "18,200 ر.س", desc: "شاشة ضخمة للرسم المباشر"},
+            {name: "HP Envy 34 AIO", price: "8,900 ر.س", desc: "مساحة عمل هائلة"},
+            {name: "Dell XPS Desktop", price: "6,500 ر.س", desc: "تسريع معالجة الرسوميات"}
+        ],
+        desktop_design_video: [
+            {name: "Apple Mac Pro", price: "28,499 ر.س", desc: "للمشاريع السينمائية بدقة 8K"},
+            {name: "Puget Systems DaVinci", price: "14,500 ر.س", desc: "مبني لبرامج المونتاج"},
+            {name: "HP Z8 Fury", price: "22,000 ر.س", desc: "رندر سريع جداً للمشاريع الضخمة"},
+            {name: "Lenovo ThinkStation P8", price: "19,500 ر.س", desc: "ثبات وسرعة هائلة"}
+        ],
+        desktop_design_cad: [
+            {name: "Dell Precision 7000", price: "12,800 ر.س", desc: "كروت Nvidia RTX Ada"},
+            {name: "BOXX APEXX S3", price: "15,200 ر.س", desc: "لتسريع AutoCAD و 3D"},
+            {name: "HP Z4 G5", price: "10,400 ر.س", desc: "للأحمال والرندر الهندسي"},
+            {name: "Lenovo ThinkStation P5", price: "9,800 ر.س", desc: "مستقر في الرسوم الثلاثية"}
+        ],
+
+        // Laptops
+        laptop_school_research: [
+            {name: "MacBook Air (M1/M2)", price: "3,499 ر.س", desc: "بطارية ممتازة للقاعات"},
+            {name: "Surface Laptop Go 3", price: "2,900 ر.س", desc: "كيبورد مريح وتصميم أنيق"},
+            {name: "Asus Vivobook 15", price: "1,950 ر.س", desc: "شاشة تحمي العين وسعر مناسب"},
+            {name: "Acer Swift 3", price: "2,200 ر.س", desc: "هيكل معدني قوي"}
+        ],
+        laptop_school_media: [
+            {name: "MacBook Air 15-inch", price: "4,899 ر.س", desc: "شاشة كبيرة ووزن خفيف"},
+            {name: "HP Pavilion Plus 14", price: "3,100 ر.س", desc: "شاشة OLED وصوت ممتاز"},
+            {name: "Lenovo Yoga 7i", price: "3,600 ر.س", desc: "يتحول لتابلت لسهولة المشاهدة"},
+            {name: "Dell Inspiron 16", price: "2,850 ر.س", desc: "مريح للنصوص الصغيرة"}
+        ],
+        laptop_school_coding: [
+            {name: "MacBook Pro 13 (M2)", price: "5,299 ر.س", desc: "استقرار عند تجميع الأكواد"},
+            {name: "Lenovo ThinkPad E14", price: "3,400 ر.س", desc: "الكيبورد الأفضل للكتابة"},
+            {name: "Asus Zenbook 14", price: "3,900 ر.س", desc: "معالج قوي في هيكل نحيف"},
+            {name: "HP ProBook 440", price: "2,950 ر.س", desc: "يتحمل التنقل المستمر"}
+        ],
+        laptop_office_general: [
+            {name: "Lenovo ThinkPad T14", price: "4,600 ر.س", desc: "معيار الشركات للعمل الشاق"},
+            {name: "Dell Latitude 5000", price: "3,800 ر.س", desc: "ميزات أمان وحماية عالية"},
+            {name: "HP EliteBook 840", price: "4,400 ر.س", desc: "هيكل ألمنيوم أنيق للمدراء"},
+            {name: "Asus ExpertBook B5", price: "3,950 ر.س", desc: "بطارية تدوم يوماً كاملاً"}
+        ],
+        laptop_office_dev: [
+            {name: "MacBook Pro 14 (M4 Pro)", price: "8,999 ر.س", desc: "أسرع جهاز في تجميع الأكواد"},
+            {name: "ThinkPad P14s", price: "6,200 ر.س", desc: "دعم رسمي لـ Linux"},
+            {name: "Dell Precision 3480", price: "5,900 ر.س", desc: "رامات تدعم الترقية للخوادم"},
+            {name: "Framework Laptop 13", price: "5,400 ر.س", desc: "قابل للإصلاح والتعديل"}
+        ],
+        laptop_office_meetings: [
+            {name: "HP Elite Dragonfly", price: "7,200 ر.س", desc: "أفضل كاميرا ومايك عازل"},
+            {name: "Surface Laptop 6", price: "4,800 ر.س", desc: "مساحة عرض أفضل للتقارير"},
+            {name: "Lenovo ThinkPad X1 Yoga", price: "6,900 ر.س", desc: "قابل للطي للعروض التقديمية"},
+            {name: "Dell XPS 13 Plus", price: "6,400 ر.س", desc: "تصميم يبهر العملاء"}
+        ],
+        laptop_gamer_esports: [
+            {name: "ROG Strix G16", price: "6,200 ر.س", desc: "شاشة 240Hz للتفوق في الشوتر"},
+            {name: "Lenovo Legion Slim 5", price: "5,400 ر.س", desc: "تبريد ممتاز وهيكل أنيق"},
+            {name: "Acer Predator Helios Neo", price: "4,800 ر.س", desc: "أداء احترافي بسعر منافس"},
+            {name: "HP Omen 16", price: "5,200 ر.س", desc: "تشتيت حراري يحافظ على الفريمات"}
+        ],
+        laptop_gamer_aaa: [
+            {name: "MSI Titan 18 HX", price: "18,500 ر.س", desc: "وحش أداء بكرت 4090"},
+            {name: "Razer Blade 18", price: "16,800 ر.س", desc: "تجربة سينمائية مبهرة"},
+            {name: "Alienware m18", price: "15,400 ر.س", desc: "تشغيل الألعاب على Ultra"},
+            {name: "ROG SCAR 18", price: "14,900 ر.س", desc: "معالج i9 وطاقة كاملة"}
+        ],
+        laptop_gamer_streaming: [
+            {name: "ROG Zephyrus M16", price: "8,900 ر.س", desc: "كاميرا FHD ممتازة للستريمرز"},
+            {name: "Gigabyte AERO 16", price: "7,800 ر.س", desc: "تعدد مهام يضمن سلاسة البث"},
+            {name: "Lenovo Legion 7i", price: "8,200 ر.س", desc: "منافذ كافية للأدوات الخارجية"},
+            {name: "Dell G16", price: "5,800 ر.س", desc: "معالج متعدد الأنوية للبث"}
+        ],
+        laptop_design_graphics: [
+            {name: "MacBook Pro 16", price: "11,499 ر.س", desc: "شاشة XDR بدقة ألوان مذهلة"},
+            {name: "Asus ProArt Studiobook", price: "10,200 ر.س", desc: "تحكم دقيق في برامج Adobe"},
+            {name: "ConceptD 7", price: "9,400 ر.س", desc: "شاشة معتمدة من Pantone"},
+            {name: "Gigabyte AERO 15 OLED", price: "7,800 ر.س", desc: "شاشة OLED للهوية البصرية"}
+        ],
+        laptop_design_video: [
+            {name: "Razer Blade 16 (Creator)", price: "13,500 ر.س", desc: "أداء خارق في المونتاج"},
+            {name: "MSI Creator Z16", price: "9,800 ر.س", desc: "رندر وتصدير 4K في ثوانٍ"},
+            {name: "Dell XPS 17", price: "11,200 ر.س", desc: "شاشة واسعة جداً للتايم لاين"},
+            {name: "Lenovo ThinkPad P16", price: "10,800 ر.س", desc: "ثبات الأداء في المشاريع الطويلة"}
+        ],
+        laptop_design_cad: [
+            {name: "Dell Precision 7680", price: "14,500 ر.س", desc: "كروت Workstation للـ 3D"},
+            {name: "HP ZBook Fury", price: "13,200 ر.س", desc: "يتحمل أعقد الرندر المعماري"},
+            {name: "Lenovo ThinkPad P1", price: "11,800 ر.س", desc: "أداء محطات عمل في وزن خفيف"},
+            {name: "MSI WS76", price: "12,400 ر.س", desc: "معتمد من شركات الهندسة"}
+        ]
+    };
+
+    function nextStep(s, data) {
+        userData = {...userData, ...data};
+        if(s === 2) document.getElementById('display-type').innerText = userData.typeName;
+        if(s === 3) {
+            document.getElementById('display-cat').innerText = userData.catName;
+            renderUsage();
+        }
+        if(s === 4) {
+            renderResults();
+        }
+        showStep(s);
+    }
+
+    function renderUsage() {
+        const container = document.getElementById('usage-options');
+        container.innerHTML = '';
+        subCats[userData.cat].forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = 'btn-option';
+            btn.innerHTML = `<i class="fas ${item.icon}"></i><span>${item.name}</span>`;
+            btn.onclick = () => nextStep(4, {usage: item.id});
+            container.appendChild(btn);
+        });
+    }
+
+    function renderResults() {
+        const list = document.getElementById('results-list');
+        const key = `${userData.type}_${userData.cat}_${userData.usage}`;
+        const items = db[key] || [];
+        
+        list.innerHTML = items.map(i => `
+            <div class="result-item">
+                <div style="padding-left:15px">
+                    <h4 style="color:var(--primary); margin-bottom:5px">${i.name}</h4>
+                    <small style="color:var(--text-sub); display:block; line-height:1.4">${i.desc}</small>
+                </div>
+                <div class="price">${i.price}</div>
+            </div>
+        `).join('');
+    }
+
+    function showStep(s) {
+        document.querySelectorAll('.step').forEach(div => div.classList.remove('active'));
+        document.getElementById('step'+s).classList.add('active');
+        document.querySelectorAll('.progress-step').forEach((ps, idx) => {
+            ps.classList.remove('active', 'completed');
+            if(idx+1 < s) ps.classList.add('completed');
+            if(idx+1 === s) ps.classList.add('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStep(s) { showStep(s); }
+</script>
+
+</body>
+</html>
